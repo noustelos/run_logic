@@ -21,7 +21,8 @@ function pick(index) {
     row.querySelector('.cell-text').inert = i !== index
   })
   const name = rows[index].querySelector('button').textContent.trim()
-  stage.setAttribute('aria-label', `Tesseract with the ${name} cell glowing at its centre`)
+  // Το κείμενο βρίσκεται στο HTML, γιατί αλλάζει ανά γλώσσα.
+  stage.setAttribute('aria-label', stage.dataset.label.replace('{name}', name))
   cells.setCell(index)
 }
 

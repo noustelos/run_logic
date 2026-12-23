@@ -119,7 +119,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .text-link:hover { border-color: var(--text); }
 .actions .text-link { font: 400 0.9375rem/1.6 'JetBrains Mono', ui-monospace, monospace; font-variant-ligatures: none; }
 
-/* Studio badge */
+/* Εναλλαγή γλώσσας και studio badge, δεξιά στο header */
+.header-end { display: flex; align-items: center; gap: 1.5rem; }
+.lang { padding: 0.35rem 0.25rem; font: 400 0.8125rem/1.6 'JetBrains Mono', ui-monospace, monospace; color: var(--dim); transition: color 0.2s; }
+.lang:hover { color: var(--text); }
+
 .brand-badge { font: 400 0.8125rem/1.6 'JetBrains Mono', ui-monospace, monospace; font-variant-ligatures: none; color: var(--accent); white-space: nowrap; transition: color 0.2s; }
 .brand-badge:hover { color: #ffb98c; }
 
@@ -246,11 +250,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Closing and footer */
 .closing { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(17rem, 1fr); align-items: end; gap: 2rem clamp(2rem, 6vw, 6rem); margin-top: var(--gap); padding: clamp(5rem, 11vw, 10rem) var(--gutter); background: radial-gradient(70% 100% at 25% 100%, #1d1f24 0%, transparent 75%); }
 .closing h2 { font-size: clamp(2.5rem, 6.2vw, 6rem); line-height: 1; letter-spacing: -0.045em; }
+
+/* Οι ελληνικοί τόνοι θέλουν πιο ανοιχτό διάστιχο, αλλιώς ακουμπούν την από πάνω γραμμή */
+h1:lang(el), .closing h2:lang(el) { line-height: 1.1; }
+h2:lang(el) { line-height: 1.14; }
 .closing .button { margin-top: 1.75rem; }
 .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding: 2rem var(--gutter); border-top: 1px solid var(--seam); }
 
 @media (max-width: 860px) {
   .header nav, .badge-long { display: none; }
+  .header, .header-end { gap: 0.75rem; }
   .hero, .config-copy, .panel, .questions, .closing { grid-template-columns: minmax(0, 1fr); }
   .hero { align-content: end; padding-top: 5rem; }
   .hero-object { position: relative; inset: auto; width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); height: min(48svh, 100vw); }
@@ -265,6 +274,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .branch svg { display: none; }
   .branch::before { content: ''; border: 3px solid var(--accent); border-right: 0; border-radius: 1rem 0 0 1rem; corner-shape: bevel; margin-block: 0.75rem; }
   .branch ol { grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-top: 0; }
+}
+
+/* Πολύ στενές οθόνες: το link προς το studio μένει στο κλείσιμο και στο footer */
+@media (max-width: 350px) {
+  .header .brand-badge { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

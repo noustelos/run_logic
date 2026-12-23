@@ -7,6 +7,9 @@
   <meta name="description" content="A metal tesseract, turned through the fourth dimension in plain JavaScript. A code animation demo by Noustelos Studio.">
   <meta name="theme-color" content="#08090b">
   <link rel="canonical" href="https://runlogic.dev/">
+  <link rel="alternate" hreflang="en" href="https://runlogic.dev/">
+  <link rel="alternate" hreflang="el" href="https://runlogic.dev/el/">
+  <link rel="alternate" hreflang="x-default" href="https://runlogic.dev/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://runlogic.dev/">
   <meta property="og:title" content="Run Logic | Code Animation Demo">
@@ -14,19 +17,19 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <!-- Cache busting: raise ?v= here whenever a CSS or JS file changes. All versions live in this block. -->
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
   <script type="importmap">
   {
     "imports": {
-      "./js/tesseract/index.js": "./js/tesseract/index.js?v=3",
-      "./js/tesseract/engine.js": "./js/tesseract/engine.js?v=3",
-      "./js/tesseract/finishes.js": "./js/tesseract/finishes.js?v=3",
-      "./js/tesseract/math4d.js": "./js/tesseract/math4d.js?v=3"
+      "./js/tesseract/index.js": "./js/tesseract/index.js?v=4",
+      "./js/tesseract/engine.js": "./js/tesseract/engine.js?v=4",
+      "./js/tesseract/finishes.js": "./js/tesseract/finishes.js?v=4",
+      "./js/tesseract/math4d.js": "./js/tesseract/math4d.js?v=4"
     }
   }
   </script>
   <link rel="modulepreload" href="js/lib/three.min.js">
-  <script type="module" src="js/main.js?v=3"></script>
+  <script type="module" src="js/main.js?v=4"></script>
 
   <noscript>
     <style>.cells .cell-text { grid-template-rows: 1fr; } .hero-object, .cells-object, .tabs { display: none; }</style>
@@ -45,7 +48,10 @@
         <a href="#turn">The turn</a>
         <a href="#questions">Questions</a>
     </nav>
-    <a class="brand-badge" href="https://noustelos.gr/" target="_blank" rel="noopener noreferrer"><span class="badge-long">a </span>noustelos studio<span class="badge-long"> project</span><span aria-hidden="true">/&gt;</span></a>
+    <div class="header-end">
+      <a class="lang" href="el/" lang="el" hreflang="el" aria-label="Ελληνικά">GR</a>
+      <a class="brand-badge" href="https://noustelos.gr/" target="_blank" rel="noopener noreferrer"><span class="badge-long">a </span>noustelos studio<span class="badge-long"> project</span><span aria-hidden="true">/&gt;</span></a>
+    </div>
   </header>
 
   <main>
@@ -62,7 +68,7 @@
     </section>
 
     <section class="cells" id="cells">
-      <div class="cells-object"><div class="tesseract" role="img" aria-label="Tesseract with one cell glowing at its centre"></div></div>
+      <div class="cells-object"><div class="tesseract" role="img" aria-label="Tesseract with one cell glowing at its centre" data-label="Tesseract with the {name} cell glowing at its centre"></div></div>
       <div class="cells-copy">
         <h2>Eight cells, one object</h2>
         <p>A tesseract is bounded by eight cubes, all the same size. This page is made of eight parts. Pick one to bring its cube to the centre.</p>

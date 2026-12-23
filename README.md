@@ -1,7 +1,7 @@
 # Run Logic
 
 > **Repository:** [https://github.com/noustelos/run_logic](https://github.com/noustelos/run_logic)
-> **Live:** [https://runlogic.dev/](https://runlogic.dev/)
+> **Live:** [https://runlogic.dev/](https://runlogic.dev/) (αγγλικά), [https://runlogic.dev/el/](https://runlogic.dev/el/) (ελληνικά)
 
 Ένα code animation demo του [Noustelos Studio](https://noustelos.gr/): ένα μεταλλικό tesseract (κύβος τεσσάρων διαστάσεων) που περιστρέφεται πραγματικά μέσα από την τέταρτη διάσταση.
 
@@ -22,13 +22,14 @@ python3 -m http.server 8080
 node --test test/
 ```
 
-Ελέγχουν τη γεωμετρία του tesseract, ότι ο κώδικας που δείχνει η σελίδα είναι αυτός που τρέχει, και ότι κάθε αρχείο και link της σελίδας υπάρχει.
+Ελέγχουν τη γεωμετρία του tesseract, ότι ο κώδικας που δείχνει η σελίδα είναι αυτός που τρέχει, ότι κάθε αρχείο και link υπάρχει, και ότι οι δύο γλώσσες έχουν την ίδια δομή.
 
 ## Δομή
 
 | Αρχείο | Τι κάνει |
 | --- | --- |
-| `index.html` | Όλα τα κείμενα, τα χρώματα των 8 cells και οι εκδόσεις `?v=` |
+| `index.html` | Αγγλική σελίδα: κείμενα, χρώματα των 8 cells και εκδόσεις `?v=` |
+| `el/index.html` | Ελληνική σελίδα, με την ίδια δομή |
 | `css/styles.css` | Όλη η εμφάνιση. Το πορτοκαλί του brand είναι το `--accent` |
 | `js/main.js` | Συνδέει τη σελίδα: hero, επιλογή cell, tabs |
 | `js/tesseract/math4d.js` | Τα μαθηματικά: κορυφές, ακμές, cells, περιστροφή, προβολή |
