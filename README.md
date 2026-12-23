@@ -10,7 +10,8 @@
 ## Τοπική εκτέλεση
 
 ```bash
-cd /Users/nikoskaradimas/Desktop/RUN_LOGIC
+git clone https://github.com/noustelos/run_logic.git
+cd run_logic
 python3 -m http.server 8080
 ```
 
