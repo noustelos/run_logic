@@ -1,6 +1,6 @@
 import { mountTesseract } from './tesseract/index.js'
 
-mountTesseract(document.querySelector('.hero-object'))
+mountTesseract(document.querySelector('.hero-object'), { dim: true })
 
 // --- Eight cells -----------------------------------------------------------
 const rows = [...document.querySelectorAll('.cells li')]

@@ -87,20 +87,20 @@ export function createFinishes() {
     addHeatGlow(new MeshPhysicalMaterial({
       color: 0x78787a,
       metalness: 1,
-      roughness: 0.42,
-      clearcoat: 0.35,
-      clearcoatRoughness: 0.32,
+      roughness: 0.46,
+      clearcoat: 0.2,
+      clearcoatRoughness: 0.36,
       ...options,
     }))
 
   const blocks = [
-    metal({ color: 0x7b7b7d, roughness: 0.66, roughnessMap: textures.brushed, bumpMap: textures.brushed, bumpScale: 1.4 }),
-    metal({ color: 0x727274, roughness: 0.42, bumpMap: textures.milled, bumpScale: 0.8, clearcoat: 0 }),
-    metal({ color: 0x7d7d7f, roughness: 0.8, roughnessMap: textures.blasted, bumpMap: textures.blasted, bumpScale: 2.6, clearcoat: 0 }),
-    metal({ color: 0x58585a, roughness: 0.26, clearcoat: 0.6, clearcoatRoughness: 0.14 }),
+    metal({ color: 0x6c6c6e, roughness: 0.74, roughnessMap: textures.brushed, bumpMap: textures.brushed, bumpScale: 1.4 }),
+    metal({ color: 0x646466, roughness: 0.5, bumpMap: textures.milled, bumpScale: 0.8, clearcoat: 0 }),
+    metal({ color: 0x6e6e70, roughness: 0.88, roughnessMap: textures.blasted, bumpMap: textures.blasted, bumpScale: 2.6, clearcoat: 0 }),
+    metal({ color: 0x505052, roughness: 0.38, clearcoat: 0.3, clearcoatRoughness: 0.28 }),
   ]
   const beam = metal({
-    color: 0x737375, roughness: 0.6, roughnessMap: beamGrain, bumpMap: beamGrain, bumpScale: 0.9, vertexColors: true,
+    color: 0x656567, roughness: 0.7, roughnessMap: beamGrain, bumpMap: beamGrain, bumpScale: 0.9, vertexColors: true,
   })
 
   return {

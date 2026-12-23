@@ -14,6 +14,12 @@ import {
 const EYE = 2.7 // distance of the 4D eye: smaller means a stronger cube-in-cube effect
 const BLOCK = 0.2 // half-size of a corner block on the near cube
 const BEAM = 0.105 // half-thickness of a beam on the near cube
+// Studio light. The dim setup cuts the lamps, which whiten whole faces, far more than the softboxes,
+// which draw the thin lines along the edges. That keeps the shape readable in the dark.
+const LIGHT = {
+  full: { room: 0.95, key: 2.6, rim: 1.5, right: 26, left: 12 },
+  dim: { room: 0.78, key: 0.8, rim: 0.7, right: 9, left: 5 },
+}
 const HOLD = 1.5 // seconds at rest between turns
 const TURN = 3.4 // seconds for a quarter turn
 
@@ -46,7 +52,8 @@ function dynamicAttribute(count, size) {
   return attribute
 }
 
-export function createTesseract(canvas, { tints = [], cell = null, autoTurn = true, still = false, zoom = 1 } = {}) {
+export function createTesseract(canvas, { tints = [], cell = null, autoTurn = true, still = false, zoom = 1, dim = false } = {}) {
+  const light = dim ? LIGHT.dim : LIGHT.full
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' })
   renderer.toneMapping = ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.05
@@ -56,25 +63,25 @@ export function createTesseract(canvas, { tints = [], cell = null, autoTurn = tr
   const scene = new Scene()
   const studio = createStudio(renderer)
   scene.environment = studio.texture
-  scene.environmentIntensity = 0.95
+  scene.environmentIntensity = light.room
 
   const camera = new PerspectiveCamera(28, 1, 0.1, 40)
   const body = new Group()
   scene.add(body)
 
-  const key = new DirectionalLight(0xffffff, 2.6)
+  const key = new DirectionalLight(0xffffff, light.key)
   key.position.set(4, 6, 4)
   key.castShadow = true
   key.shadow.mapSize.set(1024, 1024)
   Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 16 })
   key.shadow.bias = -0.0006
   key.shadow.normalBias = 0.02
-  const rim = new DirectionalLight(0xffffff, 1.5)
+  const rim = new DirectionalLight(0xffffff, light.rim)
   rim.position.set(-5, 1.5, -4)
   // Two lamps close to the metal give each face a falloff instead of one flat tone.
-  const lampRight = new PointLight(0xffffff, 26, 9, 2)
+  const lampRight = new PointLight(0xffffff, light.right, 9, 2)
   lampRight.position.set(2.6, 2.4, 2.6)
-  const lampLeft = new PointLight(0xffffff, 12, 8, 2)
+  const lampLeft = new PointLight(0xffffff, light.left, 8, 2)
   lampLeft.position.set(-2.9, -0.6, 2.4)
   const ember = new PointLight(0xffffff, 0, 4, 1.6)
   scene.add(key, rim, lampRight, lampLeft)

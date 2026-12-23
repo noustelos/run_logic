@@ -17,10 +17,11 @@ function lineDrawing() {
  *   tints     8 CSS colours, one per cell
  *   autoTurn  keep turning while no cell is picked
  *   zoom      1 fits the widest pose inside the element; larger crops in
+ *   dim       low studio light, for a darker mood
  *
  * Returns { setCell(index) }.
  */
-export function mountTesseract(host, { cell = null, tints, autoTurn = true, zoom = 1 } = {}) {
+export function mountTesseract(host, { cell = null, tints, autoTurn = true, zoom = 1, dim = false } = {}) {
   const canvas = document.createElement('canvas')
   host.append(canvas)
 
@@ -32,7 +33,7 @@ export function mountTesseract(host, { cell = null, tints, autoTurn = true, zoom
     try {
       const { createTesseract } = await import('./engine.js')
       engine?.dispose()
-      engine = createTesseract(canvas, { tints, autoTurn, zoom, still: motion.matches })
+      engine = createTesseract(canvas, { tints, autoTurn, zoom, dim, still: motion.matches })
       engine.setCell(current)
       host.dataset.state = 'ready'
     } catch (error) {
