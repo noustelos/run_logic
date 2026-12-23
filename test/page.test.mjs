@@ -68,6 +68,25 @@ test('οι δύο γλώσσες έχουν την ίδια δομή και τι
   assert.deepEqual(versions(html.el), versions(html.en))
 })
 
+test('η σελίδα 404 δουλεύει σε κάθε βάθος και έχει την ίδια έκδοση CSS', () => {
+  const page = read('404.html')
+  for (const [, ref] of page.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^https?:/.test(ref)) continue
+    if (ref.startsWith('#')) assert.ok(page.includes(`id="${ref.slice(1)}"`), ref)
+    else {
+      assert.ok(ref.startsWith('/'), `σχετικό path: ${ref}`)
+      const file = ref.split('?')[0].slice(1)
+      assert.ok(existsSync(new URL(file === '' || file.endsWith('/') ? `${file}index.html` : file, root)), ref)
+    }
+  }
+  const css = /styles\.css\?v=\d+/
+  assert.equal(page.match(css)[0], html.en.match(css)[0])
+})
+
+test('το robots.txt αφήνει τις μηχανές αναζήτησης να διαβάσουν όλο το site', () => {
+  assert.equal(read('robots.txt'), 'User-agent: *\nAllow: /\n')
+})
+
 test('δεν έμεινε αμετάφραστο κείμενο στην ελληνική σελίδα', () => {
   const texts = (page) => page.slice(page.indexOf('<body>')).replace(/<pre[\s\S]*?<\/pre>/g, '')
     .split(/<[^>]+>/).map((t) => t.trim()).filter(Boolean)
