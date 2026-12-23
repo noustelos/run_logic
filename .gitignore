@@ -20,3 +20,6 @@ node_modules/
 # Build outputs
 dist/
 build/
+
+# Τοπικές σημειώσεις: το Cloudflare σερβίρει όλο το repo, άρα θα ήταν δημόσιες
+CLAUDE.md
