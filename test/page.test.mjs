@@ -44,6 +44,21 @@ for (const [lang, path] of Object.entries(PAGES)) {
   })
 }
 
+test('η εικόνα κοινοποίησης υπάρχει και έχει τις διαστάσεις που δηλώνουν οι σελίδες', () => {
+  const file = readFileSync(new URL('og.jpg', root))
+  // Το ύψος και το πλάτος ενός JPEG βρίσκονται στο SOF segment.
+  let at = 2
+  while (![0xc0, 0xc1, 0xc2].includes(file[at + 1])) at += 2 + file.readUInt16BE(at + 2)
+  const [height, width] = [file.readUInt16BE(at + 5), file.readUInt16BE(at + 7)]
+  for (const page of Object.values(html)) {
+    const meta = (name) => page.match(new RegExp(`<meta property="${name}" content="([^"]*)">`))?.[1]
+    assert.equal(meta('og:image'), 'https://runlogic.dev/og.jpg')
+    assert.equal(meta('og:image:width'), String(width))
+    assert.equal(meta('og:image:height'), String(height))
+    assert.ok(meta('og:image:alt'))
+  }
+})
+
 test('οι δύο γλώσσες έχουν την ίδια δομή και τις ίδιες εκδόσεις αρχείων', () => {
   const skeleton = (page) => [...page.slice(page.indexOf('<main>')).matchAll(/<(\/?[a-z][a-z0-9]*)([^>]*)>/g)].map(([, tag, attributes]) =>
     [tag, ...[...attributes.matchAll(/\b(class|id|style)="([^"]*)"/g)].map((m) => m[0])].join(' '))
