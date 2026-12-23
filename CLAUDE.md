@@ -35,17 +35,16 @@
   - Μη αγγίζεις κώδικα που δεν σχετίζεται με το task.
   - Τα πράγματα που φαίνονται "περίτρανα" μπορεί να είναι load-bearing.
 
-- **Οι σταθερές του layout είναι συνδεδεμένες**:
-  - Πριν αλλάξεις ύψος hero ή αριθμό καρτών, δες τον πίνακα
-    *Συνδεδεμένες Σταθερές Layout* στο README.
-  - Τα μήκη των γραμμών **δεν** είναι σταθερές — μετρώνται με `getTotalLength()`.
+- **Ο κώδικας που δείχνει η σελίδα είναι ο πραγματικός**:
+  - Τα 3 tabs στο section *Code* είναι αυτούσια κομμάτια του `js/tesseract/math4d.js`.
+  - Αν αλλάξεις κάτι εκεί, άλλαξέ το και στο `index.html`. Το ελέγχει το `node --test test/`.
 
 - **Αποδεικνύω ότι δούλεψε**:
   - Εκτέλεσε tests (εάν υπάρχουν) και σύγκρινε αποτελέσματα.
   - Αν δεν υπάρχουν tests, δειξέ το output ή το behavior της αλλαγής.
 
 - **Cache Busting σε CSS / JS**:
-  - Κάθε φορά που τροποποιείς το `css/styles.css` ή το `js/script.js`, αύξησε το `?v=N` στο `index.html` (`href="css/styles.css?v=..."`, `src="js/script.js?v=..."`) ώστε το live site να μη χρειάζεται hard refresh.
+  - Κάθε φορά που αλλάζεις αρχείο στο `css/` ή στο `js/`, αύξησε το `?v=N` στο `<head>` του `index.html`. Εκεί βρίσκονται όλες οι εκδόσεις, και των modules (στο `importmap`).
 
 - **Γλώσσα**:
   - Οδηγίες και κώδικας στα **Ελληνικά** (εξαιτίας του ότι το project είναι ελληνικό).
@@ -67,23 +66,9 @@
 
 ## 📝 Pending Tasks
 
-### High Priority
-- [x] Διορθώσεις βέλτιστων πρακτικών στον κώδικα (2026-11-10)
-- [ ] Προσθήκη σχολίων στον κώδικα
-- [ ] Έλεγχος του landing σε πραγματικές συσκευές (το headless δεν επαληθεύει χρονικά animations — βλ. README *Fix #23*)
-
-### Medium Priority  
-- [x] Προσθήκη νέων καρτών — 9 κάρτες συνολικά (2026-09-05)
-- [x] Hero με outlined τίτλο — αφαιρέθηκε το wave texture και το film grain (2026-11-10)
-- [x] Αλλαγή τίτλων καρτών από `HTML` σε αριθμούς `1`–`9` (`#card1`–`#card9`) (2026-11-10)
-- [x] Infinity finale με 4 ένθετους λημνίσκους (2026-09-06)
-- [ ] Προσθήκη πραγματικού περιεχομένου στις 9 κάρτες (τώρα είναι άδεια placeholders)
-- [ ] Το `// scroll to run` στο hero είναι placeholder copy — να οριστικοποιηθεί
-- [ ] Βελτίωση των animations
-
-### Low Priority
-- [ ] Δημιουργία demo page
-- [ ] Μετατροπή σε React/Vue component
+- [ ] Έλεγχος σε πραγματικό κινητό
+- [ ] Εικόνα `og:image` για κοινοποιήσεις
+- [ ] Ελληνική έκδοση των κειμένων, αν χρειαστεί
 
 ---
 
@@ -111,5 +96,4 @@ git push origin main
 
 ## 📂 Useful Links
 - [Repository](https://github.com/noustelos/run_logic)
-- [CodePen Demo (Original)](https://codepen.io/ikrprojects/pen/KwgGBRp)
-- [GSAP Documentation](https://greensock.com/docs/)
+- [Three.js Documentation](https://threejs.org/docs/)

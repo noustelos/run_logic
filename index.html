@@ -1,192 +1,193 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Run Logic | Code Animation Demo</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Source+Code+Pro:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
-    
-    <!-- Main Stylesheet (bump ?v= on CSS changes for cache busting) -->
-    <link rel="stylesheet" href="css/styles.css?v=2">
-    
-    <!-- GSAP Libraries (local files) -->
-    <script src="js/lib/gsap.min.js"></script>
-    <script src="js/lib/ScrollTrigger.min.js"></script>
-    
-    <!-- Register ScrollTrigger plugin -->
-    <script>
-        if (typeof gsap !== 'undefined') {
-            gsap.registerPlugin(ScrollTrigger);
-        }
-    </script>
-    
-    <!-- Fallback styling if JS fails -->
-    <noscript>
-        <style>
-            main { visibility: visible !important; opacity: 1 !important; }
-        </style>
-    </noscript>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Run Logic | Code Animation Demo</title>
+  <meta name="description" content="A metal tesseract, turned through the fourth dimension in plain JavaScript. A code animation demo by Noustelos Studio.">
+  <meta name="theme-color" content="#08090b">
+  <link rel="canonical" href="https://runlogic.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://runlogic.dev/">
+  <meta property="og:title" content="Run Logic | Code Animation Demo">
+  <meta property="og:description" content="A metal tesseract, turned through the fourth dimension in plain JavaScript.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Cache busting: raise ?v= here whenever a CSS or JS file changes. All versions live in this block. -->
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <script type="importmap">
+  {
+    "imports": {
+      "./js/tesseract/index.js": "./js/tesseract/index.js?v=3",
+      "./js/tesseract/engine.js": "./js/tesseract/engine.js?v=3",
+      "./js/tesseract/finishes.js": "./js/tesseract/finishes.js?v=3",
+      "./js/tesseract/math4d.js": "./js/tesseract/math4d.js?v=3"
+    }
+  }
+  </script>
+  <link rel="modulepreload" href="js/lib/three.min.js">
+  <script type="module" src="js/main.js?v=3"></script>
+
+  <noscript>
+    <style>.cells .cell-text { grid-template-rows: 1fr; } .hero-object, .cells-object, .tabs { display: none; }</style>
+  </noscript>
 </head>
 <body>
-    <div class="top-bar">
-        <header class="brand-badge">
-            <a href="https://noustelos.gr/" target="_blank" rel="noopener noreferrer">a noustelos studio project<span class="badge-mark" aria-hidden="true">/&gt;</span></a>
-        </header>
-    </div>
-    <section class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Run Logic<span class="hero-caret" aria-hidden="true"></span></h1>
-            <p class="hero-tag">// scroll to run</p>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 32 32"><path d="M10.62,20.47L17.9,21.79M10.62,12.69L17.9,14.02M14.1,17.98L21.38,19.31M14.1,10.21L21.38,11.53M4.3,25.72L20.14,28.6M4.3,8.8L20.14,11.68M11.86,20.32L27.7,23.2M11.86,3.4L27.7,6.28M10.62,20.47L10.62,12.69M17.9,21.79L17.9,14.02M14.1,17.98L14.1,10.21M21.38,19.31L21.38,11.53M4.3,25.72L4.3,8.8M20.14,28.6L20.14,11.68M11.86,20.32L11.86,3.4M27.7,23.2L27.7,6.28M10.62,20.47L14.1,17.98M17.9,21.79L21.38,19.31M10.62,12.69L14.1,10.21M17.9,14.02L21.38,11.53M4.3,25.72L11.86,20.32M20.14,28.6L27.7,23.2M4.3,8.8L11.86,3.4M20.14,11.68L27.7,6.28M10.62,20.47L4.3,25.72M17.9,21.79L20.14,28.6M10.62,12.69L4.3,8.8M17.9,14.02L20.14,11.68M14.1,17.98L11.86,20.32M21.38,19.31L27.7,23.2M14.1,10.21L11.86,3.4M21.38,11.53L27.7,6.28" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" /></symbol>
+  </svg>
+
+  <header class="header">
+    <a class="wordmark" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark" /></svg>Run Logic</a>
+    <nav aria-label="Main">
+        <a href="#cells">Cells</a>
+        <a href="#code">Code</a>
+        <a href="#turn">The turn</a>
+        <a href="#questions">Questions</a>
+    </nav>
+    <a class="brand-badge" href="https://noustelos.gr/" target="_blank" rel="noopener noreferrer"><span class="badge-long">a </span>noustelos studio<span class="badge-long"> project</span><span aria-hidden="true">/&gt;</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="tesseract hero-object" role="img" aria-label="A dark metal tesseract slowly turning through the fourth dimension"></div>
+      <h1>Logic you can watch run.</h1>
+      <div class="hero-side">
+        <p>A dark metal tesseract, turned through the fourth dimension in under a thousand lines of plain JavaScript. Go on, drag it.</p>
+        <div class="actions">
+          <a class="button" href="#code">Read the code</a>
+          <a class="text-link" href="#cells">// scroll to run</a>
         </div>
+      </div>
     </section>
-    <main>
-        <div class="cards">
-            <div class="cardWrapper">
-                <div class="card" id="card1">
-                    <!-- Ready for content -->
-                </div>
-            </div>
-            <div class="cardWrapper">
-                <div class="card" id="card2">
-                    <!-- Ready for content -->
-                </div>
-            </div>
-            <div class="cardWrapper">
-                <div class="card" id="card3">
-                    <!-- Ready for content -->
-                </div>
-            </div>
-            <div class="cardWrapper">
-                <div class="card" id="card4">
-                    <!-- Ready for content -->
-                </div>
-            </div>
-            <div class="cardWrapper">
-                <div class="card" id="card5">
-                    <!-- Ready for content -->
-                </div>
-            </div>
-            <div class="cardWrapper">
-                <div class="card" id="card6">
-                    <!-- Ready for content -->
-                </div>
-            </div>
-            <div class="cardWrapper">
-                <div class="card" id="card7">
-                    <!-- Ready for content -->
-                </div>
-            </div>
-            <div class="cardWrapper">
-                <div class="card" id="card8">
-                    <!-- Ready for content -->
-                </div>
-            </div>
-            <div class="cardWrapper">
-                <div class="card" id="card9">
-                    <!-- Ready for content -->
-                </div>
-            </div>
+
+    <section class="cells" id="cells">
+      <div class="cells-object"><div class="tesseract" role="img" aria-label="Tesseract with one cell glowing at its centre"></div></div>
+      <div class="cells-copy">
+        <h2>Eight cells, one object</h2>
+        <p>A tesseract is bounded by eight cubes, all the same size. This page is made of eight parts. Pick one to bring its cube to the centre.</p>
+        <ul>
+          <li style="--tint: #e6c47e">
+            <button type="button" aria-expanded="false" aria-controls="cell-1">Geometry</button>
+            <div class="cell-text" id="cell-1"><p>16 corners, 32 edges and 24 faces, all worked out from four bits per corner. There is no 3D model to load.</p></div>
+          </li>
+          <li style="--tint: #ff8c42" data-active>
+            <button type="button" aria-expanded="true" aria-controls="cell-2">Rotation</button>
+            <div class="cell-text" id="cell-2"><p>A 4 by 4 matrix turns the object in a plane that includes the fourth axis.</p></div>
+          </li>
+          <li style="--tint: #d2703f">
+            <button type="button" aria-expanded="false" aria-controls="cell-3">Projection</button>
+            <div class="cell-text" id="cell-3"><p>What sits further away along the fourth axis is drawn smaller. That is why one cube appears inside another.</p></div>
+          </li>
+          <li style="--tint: #bd5b50">
+            <button type="button" aria-expanded="false" aria-controls="cell-4">Metal</button>
+            <div class="cell-text" id="cell-4"><p>Brushed, milled, blasted and polished. Every finish is painted in code when the page opens.</p></div>
+          </li>
+          <li style="--tint: #a4577f">
+            <button type="button" aria-expanded="false" aria-controls="cell-5">Light</button>
+            <div class="cell-text" id="cell-5"><p>A black studio with six softboxes. Most of what you see on the metal is their reflection.</p></div>
+          </li>
+          <li style="--tint: #8361ab">
+            <button type="button" aria-expanded="false" aria-controls="cell-6">Motion</button>
+            <div class="cell-text" id="cell-6"><p>Each quarter turn eases in, eases out and then rests, so you can follow what moved where.</p></div>
+          </li>
+          <li style="--tint: #657cc6">
+            <button type="button" aria-expanded="false" aria-controls="cell-7">Input</button>
+            <div class="cell-text" id="cell-7"><p>It leans towards your pointer, and it spins when you drag it.</p></div>
+          </li>
+          <li style="--tint: #76a8d6">
+            <button type="button" aria-expanded="false" aria-controls="cell-8">Restraint</button>
+            <div class="cell-text" id="cell-8"><p>It pauses when it leaves the screen, and holds still if your system asks for less motion.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="config" id="code">
+      <div class="config-copy">
+        <h2>The fourth dimension fits in a function</h2>
+        <p>These are the lines this page is running right now, not a simplified version of them.</p>
+      </div>
+      <div class="plate">
+        <div class="tabs" role="tablist" aria-label="Source code">
+          <button type="button" role="tab" id="tab-corners" aria-controls="panel-corners" aria-selected="true">Corners</button>
+          <button type="button" role="tab" id="tab-rotation" aria-controls="panel-rotation" aria-selected="false">Rotation</button>
+          <button type="button" role="tab" id="tab-projection" aria-controls="panel-projection" aria-selected="false">Projection</button>
         </div>
+        <div class="panel" role="tabpanel" id="panel-corners" aria-labelledby="tab-corners">
+          <pre tabindex="0"><code>export const VERTICES = Array.from({ length: 16 }, (_, i) =&gt;
+  [0, 1, 2, 3].map((axis) =&gt; ((i &gt;&gt; axis) &amp; 1 ? 1 : -1)),
+)
 
-        <div id="world3d">
-            <div id="tablet"></div>
+/** 32 edges, each running along one axis. */
+export const EDGES = []
+for (let axis = 0; axis &lt; 4; axis++) {
+  for (let i = 0; i &lt; 16; i++) {
+    if (!((i &gt;&gt; axis) &amp; 1)) EDGES.push({ a: i, b: i | (1 &lt;&lt; axis), axis })
+  }
+}</code></pre>
+          <p>Each corner is a number from 0 to 15. Its four bits say which side it sits on along x, y, z and w. Flip one bit and you have walked along one edge.</p>
         </div>
+        <div class="panel" role="tabpanel" id="panel-rotation" aria-labelledby="tab-rotation">
+          <pre tabindex="0"><code>export function rotation(i, j, angle) {
+  const m = identity()
+  const c = Math.cos(angle)
+  const s = Math.sin(angle)
+  m[i * 4 + i] = c
+  m[i * 4 + j] = -s
+  m[j * 4 + i] = s
+  m[j * 4 + j] = c
+  return m
+}</code></pre>
+          <p>In three dimensions things turn around an axis. In four they turn in a plane, so the function takes two axes. Pass 3 as one of them and the fourth dimension joins in.</p>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-projection" aria-labelledby="tab-projection">
+          <pre tabindex="0"><code>export function projectionScale(w, distance) {
+  return (distance - 1) / (distance - w)
+}</code></pre>
+          <p>The step from four dimensions to three is one division. Your eye does the same thing with distance every day.</p>
+        </div>
+      </div>
+    </section>
 
-        <svg id="svgPaths" width="740" height="5760" viewBox="0 -560 740 5760" xmlns="http://www.w3.org/2000/svg">
-            <use href="#linePath01" />
-            <use href="#linePath02" />
-            <use href="#linePath03" />
-            <use href="#linePath04" />
+    <section class="lifecycle" id="turn">
+      <h2>One quarter turn, start to finish</h2>
+      <div class="branch">
+        <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="branch-main" d="M0 84H1000" />
+          <path class="branch-line" d="M0 84H150C230 84 230 16 310 16H620C700 16 700 84 780 84H1000" />
         </svg>
+        <ol>
+          <li><h3>Rest</h3><p>A small cube sits inside a large one. That is only how it looks from here: the two are the same size.</p></li>
+          <li><h3>Turn</h3><p>The object rotates through the fourth axis. Beams stretch and shrink on screen, yet none of them changes length.</p></li>
+          <li><h3>Swap</h3><p>The inner cube opens out and becomes one of the six around it. Another takes its place at the centre.</p></li>
+          <li><h3>Rest</h3><p>After 90 degrees it fits its own outline exactly. It picks a new axis and starts again.</p></li>
+        </ol>
+      </div>
+    </section>
 
-        <!-- Finale lives in its own small SVG: the big #svgPaths surface is
-             blurred, and animating inside it would re-blur 740x5200px a frame. -->
-        <svg id="svgFinale" width="740" height="800" viewBox="0 4450 740 800"
-             xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <ellipse id="infHalo" cx="364" cy="4800" rx="440" ry="300" fill="url(#infGlow)" />
-            <g id="infinityTexture" mask="url(#texMask)"></g>
-            <g id="infinityGroup">
-                <path class="inf-loop" id="infLoop1" d="M 364,4800 C 274,4677.6 184,4677.6 184,4800 C 184,4922.4 274,4922.4 364,4800 C 454,4677.6 544,4677.6 544,4800 C 544,4922.4 454,4922.4 364,4800" />
-                <path class="inf-loop" id="infLoop2" d="M 364,4800 C 244,4636.8 124,4636.8 124,4800 C 124,4963.2 244,4963.2 364,4800 C 484,4636.8 604,4636.8 604,4800 C 604,4963.2 484,4963.2 364,4800" />
-                <path class="inf-loop" id="infLoop3" d="M 364,4800 C 214,4596 64,4596 64,4800 C 64,5004 214,5004 364,4800 C 514,4596 664,4596 664,4800 C 664,5004 514,5004 364,4800" />
-                <path class="inf-loop" id="infLoop4" d="M 364,4800 C 186.5,4558.6 9,4558.6 9,4800 C 9,5041.4 186.5,5041.4 364,4800 C 541.5,4558.6 719,4558.6 719,4800 C 719,5041.4 541.5,5041.4 364,4800" />
-                <path class="inf-runner" id="infRunner1" d="M 364,4800 C 274,4677.6 184,4677.6 184,4800 C 184,4922.4 274,4922.4 364,4800 C 454,4677.6 544,4677.6 544,4800 C 544,4922.4 454,4922.4 364,4800" />
-                <path class="inf-runner" id="infRunner2" d="M 364,4800 C 244,4636.8 124,4636.8 124,4800 C 124,4963.2 244,4963.2 364,4800 C 484,4636.8 604,4636.8 604,4800 C 604,4963.2 484,4963.2 364,4800" />
-                <path class="inf-runner" id="infRunner3" d="M 364,4800 C 214,4596 64,4596 64,4800 C 64,5004 214,5004 364,4800 C 514,4596 664,4596 664,4800 C 664,5004 514,5004 364,4800" />
-                <path class="inf-runner" id="infRunner4" d="M 364,4800 C 186.5,4558.6 9,4558.6 9,4800 C 9,5041.4 186.5,5041.4 364,4800 C 541.5,4558.6 719,4558.6 719,4800 C 719,5041.4 541.5,5041.4 364,4800" />
-            </g>
-        </svg>
+    <section class="questions" id="questions">
+      <h2>Before you ask</h2>
+      <div>
+        <details name="questions"><summary>What is a tesseract?</summary><p>A cube taken one dimension further. Four lines close a square, six squares close a cube, and eight cubes close a tesseract.</p></details>
+        <details name="questions"><summary>Am I really looking at four dimensions?</summary><p>You are looking at their shadow. The object is calculated in four dimensions, projected down to three, and then drawn on your flat screen.</p></details>
+        <details name="questions"><summary>What does it run on?</summary><p>Plain HTML, CSS and JavaScript, with Three.js for the drawing. There is no framework and no build step.</p></details>
+        <details name="questions"><summary>What is Run Logic?</summary><p>A code animation demo by Noustelos Studio, a solo, AI-assisted software studio in Santorini.</p></details>
+      </div>
+    </section>
 
-    </main>
+    <section class="closing" id="studio">
+      <h2>Have something that should move?</h2>
+      <div>
+        <p>Run Logic is a Noustelos Studio project. The studio makes websites, landing pages and creative web projects in Santorini.</p>
+        <a class="button" href="https://noustelos.gr/" target="_blank" rel="noopener noreferrer">Visit noustelos.gr</a>
+      </div>
+    </section>
+  </main>
 
-    <!-- SVG Definitions (Hidden) -->
-    <svg width="0" height="0" role="none" style="position: absolute;">
-        <defs>
-            <path id="linePath01" d="M 364,-245 C 236,-120 -30,5 106,45 h 375 c 114,0,226,128,226,235 v 236 c 0,136,-122,222,-224,221 l -182,-2 c -89,1,-141,42,-142,158 l -2,204 c -1,117,37,173,134,173 h 186 c 110,-3,230,111,230,220 v 242 c 0,113,-125,225,-248,225 h -354 h 1 h 375 c 114,0,226,128,226,235 v 236 c 0,136,-122,222,-224,221 l -182,-2 c -89,1,-141,42,-142,158 l -2,204 c -1,117,37,173,134,173 h 186 c 110,-3,230,111,230,220 v 242 c 0,113,-125,225,-248,225 h -354 h 1 h 375 c 114,0,226,128,226,235 v 236 C 707,4480 425.74,4570 364,4800" />
-            <path id="linePath02" d="M 364,-245 C 330,-60 -110,55 33,85 h 444 c 96,0,190,107,190,201 v 224 c 0,116,-98,188,-190,187 l -192,-2 c -92,0,-166,75,-166,168 v 278 c 0,94,74,169,166,169 h 194 c 92,0,188,94,188,188 v 228 c 0,94,-104,191,-214,191 h -348 h -72 h 444 c 96,0,190,107,190,201 v 224 c 0,116,-98,188,-190,187 l -192,-2 c -92,0,-166,75,-166,168 v 278 c 0,94,74,169,166,169 h 194 c 92,0,188,94,188,188 v 228 c 0,94,-104,191,-214,191 h -348 h -72 h 444 c 96,0,190,107,190,201 v 224 c 0,116,-98,188,-190,187 l -192,-2 C 185.005,4357.96 349.78,4570 364,4800" />
-            <path id="linePath03" d="M 364,-245 C 470,-110 15,100 155,127 h 308 c 94,0,162,86,162,177 v 178 c 0,109,-50,174,-166,173 l -182,-2 c -119,0,-200,109,-200,196 v 302 c 0,118,107,196,180,197 l 204,4 c 92,0,164,67,164,160 v 200 c 0,91,-89,163,-188,163 h -332 h 50 h 308 c 94,0,162,86,162,177 v 178 c 0,109,-50,174,-166,173 l -182,-2 c -119,0,-200,109,-200,196 v 302 c 0,118,107,196,180,197 l 204,4 c 92,0,164,67,164,160 v 200 c 0,91,-89,163,-188,163 h -332 h 50 h 308 c 94,0,162,86,162,177 v 178 c 0,109,-50,174,-166,173 l -182,-2 c -119,0,-200,109,-200,196 C 77,4485 312.34,4570 364,4800" />
-            <path id="linePath04" d="M 364,-245 C 560,-175 150,150 283,173 c 2,0,165,0,165,0 c 96,2,129,65,129,157 v 156 c 0,94,-48,126,-140,125 l -168,-2 c -102,-7,-240,93,-240,242 v 312 c 0,111,101,235,242,235 h 162 c 109,1,144,49,144,136 v 162 c 0,73,-53,130,-118,130 l -353,1 h 177 c 2,0,165,0,165,0 c 96,2,129,65,129,157 v 156 c 0,94,-48,126,-140,125 l -168,-2 c -102,-7,-240,93,-240,242 v 312 c 0,111,101,235,242,235 h 162 c 109,1,144,49,144,136 v 162 c 0,73,-53,130,-118,130 l -353,1 h 177 c 2,0,165,0,165,0 c 96,2,129,65,129,157 v 156 c 0,94,-48,126,-140,125 l -168,-2 c -102,-7,-240,93,-240,242 C 29,4339 303.7,4570 364,4800" />
-            <path id="num1Icon" fill="#FFFFFF" d="M 242.0,427.0 L 242.0,334.5 L 226.4,346.0 L 226.4,329.5 L 242.0,318.0 L 257.6,318.0 L 257.6,427.0 Z" />
-            <path id="num2Icon" fill="#FFFFFF" d="M 218.7,427.0 L 218.7,412.3 L 246.9,359.2 Q 249.0,355.2 249.3,352.2 Q 249.7,349.2 249.7,344.8 Q 249.7,342.8 249.6,340.6 Q 249.5,338.4 248.7,336.7 Q 248.0,335.0 246.4,333.9 Q 244.9,332.7 242.0,332.7 Q 238.5,332.7 236.4,334.7 Q 234.3,336.7 234.3,340.5 L 234.3,349.4 L 218.7,349.4 L 218.7,340.8 Q 218.7,335.9 220.6,331.6 Q 222.4,327.3 225.6,324.1 Q 228.7,320.9 233.0,319.0 Q 237.3,317.1 242.2,317.1 Q 248.3,317.1 252.7,319.3 Q 257.0,321.5 259.9,325.3 Q 262.7,329.2 264.0,334.1 Q 265.3,339.0 265.3,344.5 Q 265.3,348.5 265.1,351.1 Q 265.0,353.8 264.5,356.3 Q 264.0,358.7 262.9,361.1 Q 261.9,363.6 260.1,367.1 L 237.1,411.4 L 265.3,411.4 L 265.3,427.0 Z" />
-            <path id="num3Icon" fill="#FFFFFF" d="M 237.3,363.9 Q 244.3,363.9 247.0,362.2 Q 249.7,360.6 249.7,354.4 L 249.7,340.4 Q 249.7,337.0 247.6,334.9 Q 245.5,332.7 242.0,332.7 Q 237.9,332.7 236.1,335.3 Q 234.3,337.9 234.3,340.4 L 234.3,349.2 L 218.7,349.2 L 218.7,340.2 Q 218.7,335.5 220.6,331.2 Q 222.4,326.9 225.6,323.8 Q 228.8,320.8 233.1,319.0 Q 237.4,317.1 242.3,317.1 Q 248.7,317.1 252.9,319.6 Q 257.2,322.1 259.3,324.7 Q 260.8,326.6 262.0,328.4 Q 263.1,330.2 263.9,332.8 Q 265.3,337.9 265.3,347.9 Q 265.3,353.5 265.1,357.1 Q 264.8,360.6 263.9,362.9 Q 262.8,365.3 260.9,367.0 Q 259.0,368.7 255.6,370.7 Q 259.3,373.0 261.2,374.9 Q 263.1,376.9 264.0,379.5 Q 265.0,382.3 265.1,386.1 Q 265.3,389.8 265.3,395.6 Q 265.3,401.0 265.1,404.5 Q 264.8,408.0 264.4,410.3 Q 263.9,412.8 263.1,414.5 Q 262.4,416.1 261.1,418.0 Q 258.2,422.3 253.7,425.1 Q 249.2,427.9 241.8,427.9 Q 238.2,427.9 234.1,426.7 Q 229.9,425.5 226.5,422.7 Q 223.2,420.0 220.9,415.6 Q 218.7,411.1 218.7,404.6 L 218.7,395.8 L 234.3,395.8 L 234.3,403.9 Q 234.3,407.6 236.4,410.0 Q 238.5,412.3 242.0,412.3 Q 245.5,412.3 247.6,410.0 Q 249.7,407.6 249.7,403.6 L 249.7,388.0 Q 249.7,381.5 247.2,379.5 Q 245.8,378.3 243.4,378.0 Q 241.1,377.7 237.3,377.7 Z" />
-            <path id="num4Icon" fill="#FFFFFF" d="M 246.0,427.0 L 246.0,410.8 L 214.9,410.8 L 214.9,396.1 L 237.4,318.0 L 253.9,318.0 L 230.5,396.1 L 246.0,396.1 L 246.0,365.0 L 261.6,365.0 L 261.6,396.1 L 269.1,396.1 L 269.1,410.8 L 261.6,410.8 L 261.6,427.0 Z" />
-            <path id="num5Icon" fill="#FFFFFF" d="M 265.3,318.0 L 265.3,332.7 L 234.3,332.7 L 234.3,362.1 Q 236.5,359.9 239.8,358.4 Q 243.2,357.0 247.4,357.0 Q 255.3,357.0 260.3,361.9 Q 265.3,366.7 265.3,376.3 L 265.3,404.5 Q 265.3,410.0 263.4,414.3 Q 261.4,418.6 258.2,421.6 Q 255.0,424.7 250.8,426.3 Q 246.6,427.9 242.0,427.9 Q 237.4,427.9 233.2,426.3 Q 229.0,424.7 225.8,421.6 Q 222.6,418.6 220.6,414.3 Q 218.7,410.0 218.7,404.5 L 218.7,399.9 L 234.3,399.9 L 234.3,403.9 Q 234.3,407.9 236.6,410.1 Q 238.8,412.3 242.3,412.3 Q 245.8,412.3 247.8,410.1 Q 249.7,408.0 249.7,404.2 L 249.7,378.6 Q 249.7,375.4 247.6,373.1 Q 245.5,370.8 242.3,370.8 Q 240.3,370.8 238.9,371.5 Q 237.6,372.2 236.6,373.1 Q 235.7,374.0 235.3,375.1 Q 234.5,376.5 234.3,376.8 L 220.6,376.8 L 220.6,318.0 Z" />
-            <path id="num6Icon" fill="#FFFFFF" d="M 259.6,318.0 L 241.8,363.8 L 242.2,364.1 Q 242.9,363.5 244.5,363.1 Q 246.1,362.7 248.7,362.7 Q 252.9,362.7 256.4,364.7 Q 259.9,366.7 261.9,369.7 Q 263.0,371.4 263.6,373.1 Q 264.2,374.8 264.7,377.6 Q 265.0,380.3 265.1,384.5 Q 265.3,388.7 265.3,395.2 Q 265.3,400.5 265.1,403.9 Q 265.0,407.4 264.7,409.7 Q 264.2,412.2 263.5,413.9 Q 262.8,415.5 261.7,417.4 Q 258.7,422.4 253.6,425.1 Q 248.4,427.9 242.0,427.9 Q 235.6,427.9 230.6,425.1 Q 225.5,422.3 222.4,417.4 Q 221.2,415.5 220.5,413.9 Q 219.8,412.2 219.5,409.7 Q 219.0,407.4 218.8,403.9 Q 218.7,400.5 218.7,395.2 Q 218.7,390.1 218.8,386.8 Q 219.0,383.5 219.3,381.1 Q 219.6,378.8 220.2,376.9 Q 220.9,374.9 221.6,372.8 L 242.2,318.0 Z M 249.7,384.3 Q 249.7,380.8 247.4,378.6 Q 245.1,376.5 242.0,376.5 Q 238.9,376.5 236.6,378.6 Q 234.3,380.8 234.3,384.3 L 234.3,404.5 Q 234.3,408.0 236.6,410.1 Q 238.9,412.3 242.0,412.3 Q 245.1,412.3 247.4,410.1 Q 249.7,408.0 249.7,404.5 Z" />
-            <path id="num7Icon" fill="#FFFFFF" d="M 222.3,427.0 L 249.7,332.7 L 232.5,332.7 L 232.5,345.2 L 218.7,345.2 L 218.7,318.0 L 265.3,318.0 L 265.3,333.6 L 238.8,427.0 Z" />
-            <path id="num8Icon" fill="#FFFFFF" d="M 249.7,340.4 Q 249.7,337.1 247.4,334.9 Q 245.1,332.7 242.0,332.7 Q 238.9,332.7 236.6,334.9 Q 234.3,337.1 234.3,340.4 L 234.3,356.3 Q 234.3,359.5 236.6,361.7 Q 238.9,363.9 242.0,363.9 Q 245.1,363.9 247.4,361.7 Q 249.7,359.5 249.7,356.3 Z M 218.7,346.5 Q 218.7,342.0 219.0,338.9 Q 219.3,335.8 220.1,333.5 Q 220.9,331.2 221.9,329.4 Q 222.9,327.5 224.4,325.5 Q 227.5,321.5 232.1,319.3 Q 236.6,317.1 242.0,317.1 Q 247.4,317.1 251.9,319.3 Q 256.5,321.5 259.6,325.5 Q 261.1,327.5 262.2,329.4 Q 263.3,331.2 264.0,333.5 Q 264.8,335.8 265.1,338.9 Q 265.3,342.0 265.3,346.5 Q 265.3,351.4 265.1,354.8 Q 265.0,358.1 264.2,360.7 Q 263.4,363.3 261.8,365.4 Q 260.2,367.4 257.5,369.7 Q 260.2,371.9 261.8,374.0 Q 263.4,376.2 264.2,379.1 Q 265.0,382.0 265.1,386.2 Q 265.3,390.4 265.3,396.5 Q 265.3,401.6 265.1,404.9 Q 264.8,408.2 264.4,410.6 Q 263.9,413.1 263.0,414.8 Q 262.2,416.4 261.0,418.3 Q 258.4,422.3 253.6,425.1 Q 248.9,427.9 242.0,427.9 Q 235.1,427.9 230.3,425.1 Q 225.6,422.3 223.0,418.3 Q 221.8,416.4 220.9,414.8 Q 220.1,413.1 219.6,410.6 Q 219.2,408.2 218.9,404.9 Q 218.7,401.6 218.7,396.5 Q 218.7,390.4 218.8,386.2 Q 219.0,382.0 219.8,379.1 Q 220.6,376.2 222.2,374.0 Q 223.8,371.9 226.5,369.7 Q 223.8,367.4 222.2,365.4 Q 220.6,363.3 219.8,360.7 Q 219.0,358.1 218.8,354.8 Q 218.7,351.4 218.7,346.5 Z M 249.7,383.2 Q 249.7,380.0 247.4,377.8 Q 245.1,375.6 242.0,375.6 Q 238.9,375.6 236.6,377.8 Q 234.3,380.0 234.3,383.2 L 234.3,404.6 Q 234.3,407.9 236.6,410.1 Q 238.9,412.3 242.0,412.3 Q 245.1,412.3 247.4,410.1 Q 249.7,407.9 249.7,404.6 Z" />
-            <path id="num9Icon" fill="#FFFFFF" d="M 224.4,427.0 L 242.2,381.2 L 241.8,380.9 Q 241.1,381.5 239.5,381.9 Q 237.9,382.3 235.3,382.3 Q 231.1,382.3 227.6,380.3 Q 224.1,378.3 222.1,375.3 Q 221.0,373.7 220.4,371.9 Q 219.8,370.2 219.5,367.4 Q 219.0,364.7 218.8,360.5 Q 218.7,356.3 218.7,349.8 Q 218.7,344.5 218.8,341.1 Q 219.0,337.6 219.5,335.1 Q 219.8,332.8 220.5,331.1 Q 221.2,329.5 222.3,327.6 Q 225.3,322.6 230.4,319.9 Q 235.6,317.1 242.0,317.1 Q 248.4,317.1 253.4,319.9 Q 258.5,322.7 261.6,327.6 Q 262.7,329.5 263.4,331.1 Q 264.2,332.8 264.7,335.1 Q 265.0,337.6 265.1,341.1 Q 265.3,344.5 265.3,349.8 Q 265.3,354.9 265.1,358.2 Q 265.0,361.5 264.7,363.8 Q 264.2,366.2 263.6,368.1 Q 263.1,370.1 262.4,372.2 L 241.8,427.0 Z M 234.3,360.7 Q 234.3,364.2 236.6,366.4 Q 238.9,368.5 242.0,368.5 Q 245.1,368.5 247.4,366.4 Q 249.7,364.2 249.7,360.7 L 249.7,340.5 Q 249.7,337.0 247.4,334.9 Q 245.1,332.7 242.0,332.7 Q 238.9,332.7 236.6,334.9 Q 234.3,337.0 234.3,340.5 Z" />
-            <mask id="block"><path fill="#FFFFFF" d="M 0,0 H 300 V 450 H 0 Z" /></mask>
-            <mask id="num1Mask"><use href="#num1Icon" /></mask>
-            <mask id="num2Mask"><use href="#num2Icon" /></mask>
-            <mask id="num3Mask"><use href="#num3Icon" /></mask>
-            <mask id="num4Mask"><use href="#num4Icon" /></mask>
-            <mask id="num5Mask"><use href="#num5Icon" /></mask>
-            <mask id="num6Mask"><use href="#num6Icon" /></mask>
-            <mask id="num7Mask"><use href="#num7Icon" /></mask>
-            <mask id="num8Mask"><use href="#num8Icon" /></mask>
-            <mask id="num9Mask"><use href="#num9Icon" /></mask>
-            <mask id="num1Mask2"><use href="#num1Icon" stroke="#FFFFFF" stroke-width="4" /></mask>
-            <mask id="num2Mask2"><use href="#num2Icon" stroke="#FFFFFF" stroke-width="4" /></mask>
-            <mask id="num3Mask2"><use href="#num3Icon" stroke="#FFFFFF" stroke-width="4" /></mask>
-            <mask id="num4Mask2"><use href="#num4Icon" stroke="#FFFFFF" stroke-width="4" /></mask>
-            <mask id="num5Mask2"><use href="#num5Icon" stroke="#FFFFFF" stroke-width="4" /></mask>
-            <mask id="num6Mask2"><use href="#num6Icon" stroke="#FFFFFF" stroke-width="4" /></mask>
-            <mask id="num7Mask2"><use href="#num7Icon" stroke="#FFFFFF" stroke-width="4" /></mask>
-            <mask id="num8Mask2"><use href="#num8Icon" stroke="#FFFFFF" stroke-width="4" /></mask>
-            <mask id="num9Mask2"><use href="#num9Icon" stroke="#FFFFFF" stroke-width="4" /></mask>
-
-            <!-- The four lines all begin at one point. Fading the stroke itself
-                 over that first stretch dissolves the join, so they appear to
-                 rise out of the hero rather than shoot from an arrowhead.
-                 A stroke gradient, not a mask: no extra surface to rasterise. -->
-            <linearGradient id="lineFade" gradientUnits="userSpaceOnUse" x1="0" y1="-245" x2="0" y2="140">
-                <stop offset="0" stop-color="#ff8c42" stop-opacity="0" />
-                <stop offset="0.5" stop-color="#ff8c42" stop-opacity="0.45" />
-                <stop offset="1" stop-color="#ff8c42" stop-opacity="1" />
-            </linearGradient>
-
-            <!-- Finale: warm halo and the soft edge for the wave texture -->
-            <radialGradient id="infGlow">
-                <stop offset="0%" stop-color="#ff6600" stop-opacity="0.30" />
-                <stop offset="45%" stop-color="#ff6600" stop-opacity="0.11" />
-                <stop offset="100%" stop-color="#ff6600" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="texFade">
-                <stop offset="0%" stop-color="#FFFFFF" />
-                <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.7" />
-                <stop offset="100%" stop-color="#000000" />
-            </radialGradient>
-            <mask id="texMask">
-                <ellipse cx="364" cy="4800" rx="470" ry="330" fill="url(#texFade)" />
-            </mask>
-        </defs>
-    </svg>
-    
-    <!-- Main Script (bump ?v= on JS changes for cache busting) -->
-    <script src="js/script.js?v=2"></script>
+  <footer class="footer">
+    <a class="wordmark" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark" /></svg>Run Logic</a>
+    <a class="brand-badge" href="https://noustelos.gr/" target="_blank" rel="noopener noreferrer"><span class="badge-long">a </span>noustelos studio<span class="badge-long"> project</span><span aria-hidden="true">/&gt;</span></a>
+  </footer>
 </body>
 </html>
